@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "author": "Smart Object Detection System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sensor",
+      "top": -120,
+      "left": 260,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": 20,
+      "left": 300,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resistor",
+      "top": 90,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:5V",
+      "sensor:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "sensor:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:9",
+      "sensor:TRIG",
+      "green",
+      []
+    ],
+    [
+      "uno:10",
+      "sensor:ECHO",
+      "blue",
+      []
+    ],
+    [
+      "uno:6",
+      "resistor:1",
+      "green",
+      []
+    ],
+    [
+      "resistor:2",
+      "led:A",
+      "green",
+      []
+    ],
+    [
+      "led:C",
+      "uno:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
